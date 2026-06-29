@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dược Sĩ Bác Sĩ Ứng Dụng AI Bứt Phá Doanh Thu</title>
+<meta name="description" content="Khoá học thực chiến giúp Dược sĩ, Bác sĩ ứng dụng AI tăng doanh thu nhà thuốc trong 60 ngày — không cần kỹ thuật." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+<style>
+/* ===== TOKENS ===== */
+:root {
+  --dark:       #09090F;
+  --dark-2:     #111118;
+  --dark-3:     #18181F;
+  --mid:        #1E1E28;
+  --light:      #F4F3F0;
+  --light-2:    #FFFFFF;
+
+  --gold:       #C9960A;
+  --gold-2:     #F0B429;
+  --gold-soft:  rgba(201,150,10,.12);
+  --gold-line:  rgba(201,150,10,.30);
+
+  --ink:        #FAFAF9;
+  --ink-soft:   rgba(250,250,249,.72);
+  --ink-mute:   rgba(250,250,249,.44);
+  --on-light:   #0A0A0F;
+  --on-light-soft: #3A3A4A;
+  --line-dark:  rgba(255,255,255,.10);
+  --line-light: #D9D6D0;
+
+  --font-head:  "Oswald", "Be Vietnam Pro", sans-serif;
+  --font-body:  "Be Vietnam Pro", system-ui, sans-serif;
+
+  --h1:  clamp(44px, 9vw, 104px);
+  --h2:  clamp(30px, 5vw, 60px);
+  --h3:  clamp(20px, 2vw, 26px);
+  --lead: clamp(15px, 1.3vw, 17.5px);
+
+  --maxw:   1160px;
+  --pad-x:  clamp(20px, 4vw, 48px);
+  --pad-y:  clamp(72px, 10vw, 120px);
+  --r:      14px;
+  --pill:   100px;
+
+  --ease-out: cubic-bezier(.23,1,.32,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ===== RESET ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--ink);font-family:var(--font-body);
+  font-size:var(--lead);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad-x)}
+section{padding:var(--pad-y) 0}
+
+/* ===== TYPE ===== */
+h1,h2{font-family:var(--font-head);font-weight:700;line-height:1.04;
+  letter-spacing:.01em;text-transform:uppercase}
+h3{font-family:var(--font-body);font-weight:700;line-height:1.2}
+h1{font-size:var(--h1)}
+h2{font-size:var(--h2)}
+h3{font-size:var(--h3)}
+.lead{font-size:var(--lead);color:var(--ink-soft);max-width:60ch}
+em{font-style:normal;color:var(--gold);font-weight:700}
+
+/* ===== LABEL ===== */
+.label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.20em;color:var(--gold);margin-bottom:16px;
+  font-family:var(--font-body)}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-body);font-weight:700;font-size:15px;letter-spacing:.02em;
+  padding:16px 32px;border-radius:var(--pill);text-decoration:none;cursor:pointer;border:none;
+  background:var(--gold);color:#0A0A0F;
+  box-shadow:0 12px 40px -10px rgba(201,150,10,.55);
+  transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out),background 160ms}
+@media(hover:hover){.btn:hover{transform:translateY(-3px);background:var(--gold-2);
+  box-shadow:0 20px 50px -10px rgba(201,150,10,.70)}}
+.btn:active{transform:scale(.97)}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--line-dark);
+  box-shadow:none}
+@media(hover:hover){.btn-outline:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:32px}
+.micro{font-size:12.5px;color:var(--ink-mute)}
+
+/* ===== NAV ===== */
+.nav{position:sticky;top:0;z-index:60;background:rgba(9,9,15,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line-dark)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;
+  padding-top:14px;padding-bottom:14px}
+.brand{font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--ink);
+  letter-spacing:.05em;text-transform:uppercase}
+.brand em{color:var(--gold)}
+.nav .btn{padding:11px 22px;font-size:13px}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;text-align:center;
+  padding:clamp(80px,10vw,130px) 0 clamp(60px,8vw,100px)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{margin:0 auto;max-width:22ch}
+.hero-sub{margin:24px auto 0;max-width:58ch;color:var(--ink-soft);
+  font-size:clamp(16px,1.5vw,19px);font-weight:500}
+.hero .cta-row{justify-content:center;margin-top:36px}
+.hero .btn{font-size:16px;padding:18px 40px}
+
+/* glow bg */
+.glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.glow::before,.glow::after{content:"";position:absolute;border-radius:50%;filter:blur(160px);opacity:.28}
+.glow::before{width:55vw;height:55vw;background:var(--gold);top:-20%;left:-15%;
+  animation:drift1 32s ease-in-out infinite}
+.glow::after{width:45vw;height:45vw;background:#1a3a8f;bottom:-18%;right:-12%;
+  animation:drift2 40s ease-in-out infinite}
+@keyframes drift1{50%{transform:translate(6%,8%) scale(1.08)}}
+@keyframes drift2{50%{transform:translate(-6%,-6%) scale(1.12)}}
+
+/* hero metrics bar */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+  background:var(--line-dark);border:1px solid var(--line-dark);border-radius:var(--r);
+  overflow:hidden;margin-top:48px;max-width:680px;margin-left:auto;margin-right:auto}
+@media(min-width:540px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metric{background:var(--dark-2);padding:20px 16px;text-align:center}
+.metric-num{font-family:var(--font-head);font-size:clamp(26px,4vw,38px);font-weight:700;
+  color:var(--gold);line-height:1}
+.metric-lab{display:block;margin-top:6px;font-size:12px;color:var(--ink-mute);
+  text-transform:uppercase;letter-spacing:.10em;font-weight:600}
+
+/* ===== RIBBON ===== */
+.ribbon{background:var(--gold);overflow:hidden;padding:12px 0;white-space:nowrap}
+.ribbon-track{display:inline-flex;gap:56px;animation:scroll-x 32s linear infinite;
+  font-weight:700;font-size:13px;letter-spacing:.04em;color:#0A0A0F}
+.ribbon-track span::after{content:"✦";margin-left:56px;opacity:.6}
+@keyframes scroll-x{to{transform:translateX(-50%)}}
+
+/* ===== PAIN POINTS ===== */
+.pain{background:var(--dark-2)}
+.pain-grid{display:grid;gap:12px;margin-top:36px}
+@media(min-width:700px){.pain-grid{grid-template-columns:1fr 1fr}}
+.pain-item{display:flex;gap:14px;align-items:flex-start;background:var(--dark-3);
+  border:1px solid var(--line-dark);border-radius:var(--r);padding:18px 20px;
+  transition:border-color 250ms var(--ease-out),transform 250ms var(--ease-out)}
+@media(hover:hover){.pain-item:hover{border-color:rgba(201,150,10,.35);transform:translateY(-2px)}}
+.pain-x{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(220,38,38,.15);
+  border:1px solid rgba(220,38,38,.30);color:#EF4444;font-size:13px;font-weight:800;
+  display:grid;place-items:center;margin-top:1px}
+.pain-item p{font-size:15px;color:var(--ink-soft);line-height:1.5}
+
+/* ===== VALUE PROP ===== */
+.value{background:var(--dark)}
+.value-inner{display:grid;gap:clamp(32px,5vw,64px);align-items:center}
+@media(min-width:860px){.value-inner{grid-template-columns:1fr 1fr}}
+.value-box{background:var(--dark-2);border:1px solid var(--gold-line);border-radius:20px;
+  padding:clamp(28px,4vw,44px)}
+.value-box h3{font-size:clamp(20px,2.5vw,28px);margin-bottom:16px}
+.value-stat{display:flex;gap:10px;align-items:center;margin-top:16px;
+  padding:14px;background:var(--gold-soft);border-radius:10px;border:1px solid var(--gold-line)}
+.value-stat .n{font-family:var(--font-head);font-size:32px;font-weight:700;color:var(--gold);line-height:1}
+.value-stat p{font-size:14px;color:var(--ink-soft);line-height:1.4}
+
+/* ===== WHAT YOU LEARN ===== */
+.learn{background:var(--dark-2)}
+.learn-grid{display:grid;gap:10px;margin-top:36px}
+@media(min-width:700px){.learn-grid{grid-template-columns:1fr 1fr}}
+.learn-item{display:flex;gap:13px;align-items:flex-start;padding:16px 18px;
+  background:var(--dark-3);border:1px solid var(--line-dark);border-radius:var(--r)}
+.check{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);
+  color:#0A0A0F;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.learn-item p{font-size:15px;line-height:1.5}
+
+/* ===== MODULES ===== */
+.modules-sec{background:var(--dark)}
+.mod-list{display:grid;gap:1px;background:var(--line-dark);
+  border:1px solid var(--line-dark);border-radius:var(--r);overflow:hidden;margin-top:40px}
+@media(min-width:760px){.mod-list{grid-template-columns:1fr 1fr}}
+.mod{background:var(--dark-2);padding:clamp(24px,3vw,36px);
+  transition:background 200ms var(--ease-out)}
+@media(hover:hover){.mod:hover{background:var(--dark-3)}}
+.mod-n{font-family:var(--font-head);font-size:52px;font-weight:700;color:var(--gold-line);line-height:1}
+.mod h3{margin:14px 0 10px;font-size:clamp(18px,2vw,22px)}
+.mod p{color:var(--ink-soft);font-size:15px;line-height:1.55}
+.mod-tag{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+  background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:var(--pill);
+  padding:5px 12px}
+
+/* ===== TESTIMONIALS ===== */
+.testi{background:var(--dark-2)}
+.testi-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line-dark);border:1px solid var(--line-dark);border-radius:var(--r);
+  overflow:hidden;margin-bottom:40px}
+.tstat{background:var(--dark-3);padding:24px;text-align:center}
+.tstat-n{font-family:var(--font-head);font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--gold)}
+.tstat-l{display:block;font-size:13px;color:var(--ink-mute);margin-top:6px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em}
+.testi-grid{display:grid;gap:14px}
+@media(min-width:700px){.testi-grid{grid-template-columns:1fr 1fr 1fr}}
+.tcard{background:var(--dark-3);border:1px solid var(--line-dark);border-radius:var(--r);
+  padding:22px;transition:border-color 250ms var(--ease-out),transform 250ms var(--ease-out)}
+@media(hover:hover){.tcard:hover{border-color:var(--gold-line);transform:translateY(-2px)}}
+.tcard-stars{color:var(--gold);font-size:13px;margin-bottom:10px;letter-spacing:2px}
+.tcard blockquote{font-size:14.5px;color:var(--ink-soft);line-height:1.6;font-style:italic}
+.tcard cite{display:block;margin-top:14px;font-style:normal;font-size:13px;
+  font-weight:700;color:var(--ink)}
+.tcard .role{font-size:12px;color:var(--ink-mute);font-weight:400}
+
+/* ===== PRICING ===== */
+.pricing{background:var(--dark)}
+.price-card{background:var(--dark-2);border:2px solid var(--gold);border-radius:20px;
+  padding:clamp(32px,5vw,56px);max-width:680px;margin:40px auto 0;position:relative;overflow:hidden}
+.price-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold))}
+.price-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);
+  color:#0A0A0F;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  padding:7px 16px;border-radius:var(--pill);margin-bottom:20px}
+.price-dot{width:7px;height:7px;border-radius:50%;background:#0A0A0F;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.price-card h3{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+.price-row{display:flex;align-items:baseline;gap:14px;margin:16px 0}
+.old-price{font-size:clamp(18px,2vw,22px);color:var(--ink-mute);text-decoration:line-through;font-weight:500}
+.new-price{font-family:var(--font-head);font-size:clamp(44px,7vw,72px);font-weight:700;color:var(--gold);line-height:1}
+.price-save{display:inline-flex;align-items:center;background:rgba(220,38,38,.15);
+  border:1px solid rgba(220,38,38,.30);color:#F87171;font-size:12px;font-weight:700;
+  padding:4px 12px;border-radius:var(--pill);letter-spacing:.04em}
+.price-list{list-style:none;margin:24px 0;display:grid;gap:12px}
+.price-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.price-list li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;
+  background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold);
+  font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.price-card .btn{width:100%;font-size:17px;padding:20px;margin-top:8px;justify-content:center}
+.price-card .micro{text-align:center;margin-top:14px}
+.urgency{display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:14px;font-size:13.5px;font-weight:700;color:#F87171}
+.urgency-dot{width:8px;height:8px;border-radius:50%;background:#EF4444;
+  box-shadow:0 0 12px #EF4444;animation:pulse 1.2s ease-in-out infinite}
+
+/* ===== GUARANTEE ===== */
+.guarantee{background:var(--dark-2)}
+.guar-inner{display:grid;gap:clamp(32px,5vw,56px);align-items:center}
+@media(min-width:860px){.guar-inner{grid-template-columns:auto 1fr}}
+.guar-badge{width:clamp(100px,14vw,140px);height:clamp(100px,14vw,140px);border-radius:50%;
+  background:var(--gold-soft);border:2px solid var(--gold-line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex:none;text-align:center;padding:16px}
+.guar-badge .n{font-family:var(--font-head);font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--gold);line-height:1}
+.guar-badge .t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-top:4px}
+.guar-list{list-style:none;margin-top:20px;display:grid;gap:10px}
+.guar-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-soft)}
+.guar-list li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;
+  background:var(--gold-soft);color:var(--gold);font-size:11px;font-weight:800;
+  display:grid;place-items:center;margin-top:2px}
+
+/* ===== INSTRUCTOR ===== */
+.instructor{background:var(--dark)}
+.inst-inner{display:grid;gap:clamp(32px,5vw,56px);align-items:start}
+@media(min-width:860px){.inst-inner{grid-template-columns:auto 1fr}}
+.inst-avatar{width:clamp(120px,18vw,180px);height:clamp(120px,18vw,180px);border-radius:50%;
+  object-fit:cover;border:3px solid var(--gold-line);flex:none}
+.inst-avatar-placeholder{width:clamp(120px,18vw,180px);height:clamp(120px,18vw,180px);
+  border-radius:50%;background:var(--dark-2);border:3px solid var(--gold-line);flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:48px}
+.inst-name{font-family:var(--font-head);font-size:clamp(28px,4vw,44px);font-weight:700;
+  text-transform:uppercase;color:var(--gold);line-height:1.1;margin-bottom:8px}
+.inst-title{font-size:15px;color:var(--ink-mute);font-weight:600;margin-bottom:20px;
+  text-transform:uppercase;letter-spacing:.08em}
+.cred-list{list-style:none;display:grid;gap:8px}
+.cred-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-soft)}
+.cred-list li::before{content:"★";color:var(--gold);flex:none;margin-top:2px}
+.inst-contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.inst-contact a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;
+  color:var(--gold);text-decoration:none;border:1px solid var(--gold-line);
+  padding:10px 18px;border-radius:var(--pill);background:var(--gold-soft);
+  transition:background 200ms,border-color 200ms,transform 160ms var(--ease-out)}
+@media(hover:hover){.inst-contact a:hover{background:rgba(201,150,10,.22);transform:translateY(-2px)}}
+
+/* ===== FAQ ===== */
+.faq-sec{background:var(--dark-2)}
+.faq{margin-top:32px}
+.faq details{border-bottom:1px solid var(--line-dark);padding:20px 0}
+.faq details:first-child{border-top:1px solid var(--line-dark)}
+.faq summary{font-weight:700;font-size:clamp(15px,1.5vw,18px);cursor:pointer;
+  list-style:none;display:flex;justify-content:space-between;gap:20px;
+  color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-weight:700;font-size:20px;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details[open] summary{color:var(--gold)}
+.faq p{margin-top:14px;color:var(--ink-soft);font-size:15px;line-height:1.65;max-width:72ch}
+
+/* ===== PAYMENT ===== */
+.payment{background:var(--dark)}
+.pay-grid{display:grid;gap:clamp(28px,4vw,48px);margin-top:40px;align-items:start}
+@media(min-width:760px){.pay-grid{grid-template-columns:1fr 1fr}}
+.pay-card{background:var(--dark-2);border:1px solid var(--line-dark);border-radius:20px;
+  padding:clamp(24px,3vw,36px);text-align:center}
+.pay-card h3{font-size:clamp(18px,2vw,22px);margin-bottom:16px}
+.pay-card .pay-step{font-size:14px;color:var(--ink-soft);line-height:1.7;text-align:left;margin-top:14px}
+.pay-card .pay-step b{color:var(--ink)}
+.qr-wrap{background:white;border-radius:16px;padding:16px;margin:16px auto;
+  display:inline-block;max-width:220px}
+.qr-wrap img{width:100%;height:auto;border-radius:8px}
+.bank-info{background:var(--dark-3);border:1px solid var(--gold-line);border-radius:12px;
+  padding:16px;margin-top:14px;text-align:left}
+.bank-info .brow{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--gold);margin-bottom:8px}
+.bank-info .bname{font-size:18px;font-weight:700;color:var(--ink)}
+.bank-info .bacct{font-family:var(--font-head);font-size:24px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.bank-info .bowner{font-size:14px;color:var(--ink-soft);margin-top:2px}
+
+/* ===== FINAL CTA ===== */
+.final{background:var(--dark-2);text-align:center}
+.final .wrap{max-width:800px}
+.final h2{margin-top:12px}
+.final .lead{margin:20px auto 0;text-align:center;max-width:54ch}
+.final .cta-row{justify-content:center}
+
+/* ===== FOOTER ===== */
+footer{background:var(--dark);border-top:1px solid var(--line-dark);
+  padding:28px 0;font-size:13px;color:var(--ink-mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ===== STICKY BAR ===== */
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;
+  background:rgba(9,9,15,.96);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line-dark);
+  transform:translateY(110%);transition:transform .3s var(--ease-out);
+  padding:12px var(--pad-x)}
+.sticky-bar.show{transform:none}
+.sticky-bar .wrap{display:flex;justify-content:space-between;align-items:center;
+  gap:16px;padding:0;max-width:var(--maxw)}
+.sticky-bar .s-t{color:var(--ink);font-weight:700;font-size:15px}
+.sticky-bar .s-t span{display:block;font-size:12px;color:var(--gold);font-weight:600}
+.sticky-bar .btn{padding:12px 24px;font-size:13.5px;flex-shrink:0}
+@media(max-width:560px){.sticky-bar .s-t span{display:none}}
+
+/* ===== LIGHT SECTIONS ===== */
+.sec-light{background:var(--light);color:var(--on-light)}
+.sec-light h2,.sec-light h3,.sec-light h1{color:var(--on-light)}
+.sec-light .lead{color:var(--on-light-soft)}
+.sec-light .label{color:var(--gold)}
+.sec-light .micro{color:#777}
+
+/* ===== REVEAL ANIMATION ===== */
+.reveal{opacity:0;transform:translateY(28px);
+  transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.08s}
+.reveal-delay-2{transition-delay:.16s}
+.reveal-delay-3{transition-delay:.24s}
+.reveal-delay-4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">Dược Sĩ <em>Ngoan</em></div>
+    <a href="#thanh-toan" class="btn">Đăng ký ngay →</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="label">Khoá học thực chiến 2026</div>
+    <h1>Dược sĩ, bác sĩ<br><em>bứt phá doanh thu</em><br>bằng AI</h1>
+    <p class="hero-sub">Không cần biết kỹ thuật. AI làm marketing cho bạn —<br>khách tự tìm đến, <strong style="color:var(--ink)">tự chốt đơn</strong>, bạn không cần có mặt từng bước.</p>
+    <div class="cta-row">
+      <a href="#thanh-toan" class="btn">Tôi muốn bứt phá doanh thu →</a>
+    </div>
+    <div class="metrics reveal">
+      <div class="metric">
+        <div class="metric-num">60</div>
+        <span class="metric-lab">Ngày ứng dụng</span>
+      </div>
+      <div class="metric">
+        <div class="metric-num">500+</div>
+        <span class="metric-lab">Prompt AI y tế</span>
+      </div>
+      <div class="metric">
+        <div class="metric-num">24/7</div>
+        <span class="metric-lab">AI hoạt động</span>
+      </div>
+      <div class="metric">
+        <div class="metric-num">0</div>
+        <span class="metric-lab">Kỹ thuật cần biết</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <div class="ribbon-track" aria-hidden="true">
+    <span>Doanh thu tăng trong 60 ngày</span>
+    <span>Khách tự tìm đến — tự chốt đơn</span>
+    <span>AI làm marketing thay bạn</span>
+    <span>Không cần team — không cần kỹ thuật</span>
+    <span>Doanh thu tăng trong 60 ngày</span>
+    <span>Khách tự tìm đến — tự chốt đơn</span>
+    <span>AI làm marketing thay bạn</span>
+    <span>Không cần team — không cần kỹ thuật</span>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="label">Nỗi đau thực tế</div>
+      <h2>Bạn đang gặp phải<br><em>điều này không?</em></h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-item reveal reveal-delay-1">
+        <div class="pain-x">✕</div>
+        <p>Doanh thu nhà thuốc / phòng khám <strong style="color:var(--ink)">tụt giảm</strong> dù làm việc không ngơi tay</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-2">
+        <div class="pain-x">✕</div>
+        <p>Khách hàng quen <strong style="color:var(--ink)">không quay lại</strong> — bệnh nhân dần chuyển sang chuỗi lớn</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-3">
+        <div class="pain-x">✕</div>
+        <p><strong style="color:var(--ink)">Cạnh tranh khốc liệt</strong> với Pharmacity, Long Châu, nhà thuốc online</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-4">
+        <div class="pain-x">✕</div>
+        <p>Không biết bắt đầu <strong style="color:var(--ink)">marketing từ đâu</strong> — tốn tiền quảng cáo vẫn không hiệu quả</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-1">
+        <div class="pain-x">✕</div>
+        <p>Biết AI quan trọng nhưng <strong style="color:var(--ink)">không biết ứng dụng</strong> vào ngành Y-Dược như thế nào</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-2">
+        <div class="pain-x">✕</div>
+        <p>Đã bận với <strong style="color:var(--ink)">chuyên môn y tế</strong> — không có thời gian học thêm marketing phức tạp</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-3">
+        <div class="pain-x">✕</div>
+        <p>Làm một mình, <strong style="color:var(--ink)">không có đội ngũ</strong>, không có ngân sách marketing lớn</p>
+      </div>
+      <div class="pain-item reveal reveal-delay-4">
+        <div class="pain-x">✕</div>
+        <p>Mỗi ngày phải <strong style="color:var(--ink)">có mặt tư vấn</strong> — không có hệ thống tự động nào hỗ trợ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROP -->
+<section class="value">
+  <div class="wrap">
+    <div class="value-inner">
+      <div class="reveal">
+        <div class="label">Sự thật về AI</div>
+        <h2>AI không thay thế<br><em>Dược sĩ, Bác sĩ</em></h2>
+        <p class="lead" style="margin-top:20px">Nhưng Dược sĩ, Bác sĩ biết dùng AI <strong style="color:var(--ink)">sẽ vượt xa</strong> người không dùng. Khoá học này biến AI thành đội ngũ marketing, bán hàng và chăm sóc khách hàng — làm việc 24/7 cho nhà thuốc của bạn.</p>
+        <div class="cta-row">
+          <a href="#thanh-toan" class="btn">Bắt đầu ngay →</a>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="value-box">
+          <h3>Sau khoá học, AI sẽ làm cho bạn:</h3>
+          <div class="value-stat">
+            <div class="n">24/7</div>
+            <p>Chatbot tư vấn khách hàng, bệnh nhân tự động — bạn không cần trực</p>
+          </div>
+          <div class="value-stat" style="margin-top:12px">
+            <div class="n">60'</div>
+            <p>Tạo trang bán hàng chuyên nghiệp bằng AI trong vòng 60 phút</p>
+          </div>
+          <div class="value-stat" style="margin-top:12px">
+            <div class="n">0đ</div>
+            <p>Chi phí thuê designer, copywriter — AI làm nội dung thay bạn</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU LEARN -->
+<section class="learn">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="label">Bạn sẽ nhận được</div>
+      <h2>Anh/chị <em>sẽ làm được</em><br>những điều này</h2>
+    </div>
+    <div class="learn-grid">
+      <div class="learn-item reveal reveal-delay-1">
+        <div class="check">✓</div>
+        <p>Tạo <strong>trang bán hàng tự động</strong> cho nhà thuốc / phòng khám bằng AI trong 60 phút</p>
+      </div>
+      <div class="learn-item reveal reveal-delay-2">
+        <div class="check">✓</div>
+        <p>Viết <strong>nội dung marketing y tế</strong> chuẩn chuyên môn bằng AI — không cần biết viết lách</p>
+      </div>
+      <div class="learn-item reveal reveal-delay-3">
+        <div class="check">✓</div>
+        <p>Xây <strong>kênh Fanpage siêu chuyển đổi</strong> — thu hút đúng khách hàng mục tiêu, tăng doanh thu bền vững</p>
+      </div>
+      <div class="learn-item reveal reveal-delay-4">
+        <div class="check">✓</div>
+        <p>Tạo <strong>video, hình ảnh quảng cáo</strong> chuyên nghiệp bằng AI — không cần design</p>
+      </div>
+      <div class="learn-item reveal reveal-delay-1">
+        <div class="check">✓</div>
+        <p>Sử dụng <strong>500+ prompt AI chuyên ngành</strong> Y-Dược được thiết kế riêng cho bạn</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules-sec">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="label">Nội dung khoá học</div>
+      <h2>3 phần — <em>thực chiến</em> từng bước</h2>
+      <p class="lead" style="margin-top:16px">Không lý thuyết suông. Mỗi phần có bài tập áp dụng ngay cho nhà thuốc / phòng khám của bạn.</p>
+    </div>
+    <div class="mod-list">
+      <div class="mod reveal">
+        <div class="mod-n">01</div>
+        <h3>Xây kênh Fanpage bán hàng siêu chuyển đổi</h3>
+        <p>Tạo và tối ưu Fanpage nhà thuốc / phòng khám bằng AI — nội dung thu hút, đúng khách hàng mục tiêu, chuyển đổi cao.</p>
+        <div class="mod-tag">Fanpage & Nội dung</div>
+      </div>
+      <div class="mod reveal reveal-delay-1">
+        <div class="mod-n">02</div>
+        <h3>Tạo nội dung y tế & quảng cáo bằng AI</h3>
+        <p>Dùng AI viết bài tư vấn chuyên môn, tạo video, hình ảnh quảng cáo — nội dung chất lượng trong vài phút, không cần thuê.</p>
+        <div class="mod-tag">Nội dung & Quảng cáo</div>
+      </div>
+      <div class="mod reveal reveal-delay-2">
+        <div class="mod-n">03</div>
+        <h3>Hệ thống chatbot & chăm sóc khách hàng 24/7</h3>
+        <p>Xây chatbot tư vấn tự động, chuỗi Zalo/email chăm sóc định kỳ — bệnh nhân quay lại đều đặn, doanh thu tăng đều.</p>
+        <div class="mod-tag">Tự động hóa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="label">Học viên nói gì</div>
+      <h2>Kết quả <em>có thật</em><br>từ anh chị đã học</h2>
+    </div>
+    <div class="testi-stats reveal" style="margin-top:32px">
+      <div class="tstat">
+        <div class="tstat-n">50+</div>
+        <span class="tstat-l">Học viên</span>
+      </div>
+      <div class="tstat">
+        <div class="tstat-n">4.9/5</div>
+        <span class="tstat-l">Đánh giá</span>
+      </div>
+      <div class="tstat">
+        <div class="tstat-n">98%</div>
+        <span class="tstat-l">Hài lòng</span>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="tcard reveal reveal-delay-1">
+        <div class="tcard-stars">★★★★★</div>
+        <blockquote>"Trước khi học mình không biết gì về marketing, Fanpage nhà thuốc chỉ đăng cho có. Sau khoá học, mình tự làm trang bán hàng bằng AI, khách nhắn tin hỏi mua nhiều hơn hẳn — tháng đầu doanh thu tăng gần 30%. Chị Ngoan hỗ trợ rất nhiệt tình!"</blockquote>
+        <cite>DS. Thu Hương <span class="role">— Nhà thuốc tại Bình Dương</span></cite>
+      </div>
+      <div class="tcard reveal reveal-delay-2">
+        <div class="tcard-stars">★★★★★</div>
+        <blockquote>"Mình là bác sĩ, không có thời gian học marketing phức tạp. Khoá này rất thực tế — học xong là làm được ngay. Chatbot AI tư vấn bệnh nhân 24/7 giúp mình tiết kiệm rất nhiều thời gian. Bệnh nhân hài lòng hơn, quay lại nhiều hơn rõ rệt."</blockquote>
+        <cite>BS. Minh Quân <span class="role">— Phòng khám tại TP.HCM</span></cite>
+      </div>
+      <div class="tcard reveal reveal-delay-3">
+        <div class="tcard-stars">★★★★★</div>
+        <blockquote>"Mình đã thử nhiều cách marketing nhưng đều không hiệu quả. Khoá của chị Ngoan khác hẳn — hướng dẫn từng bước cụ thể cho ngành dược. Giờ Fanpage mình có khách hỏi mua đều đặn mỗi ngày, không cần chạy quảng cáo tốn kém như trước."</blockquote>
+        <cite>DS. Thanh Vân <span class="role">— Nhà thuốc tại Cần Thơ</span></cite>
+      </div>
+    </div>
+    <p class="micro" style="text-align:center;margin-top:20px">
+      💬 Thay bằng phản hồi thật từ học viên Zalo của bạn để tăng độ tin cậy — <a href="https://zalo.me/0839378631" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">liên hệ để xem thêm</a>
+    </p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="thanh-toan">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <div class="label" style="justify-content:center">Đăng ký khoá học</div>
+      <h2>Đầu tư <em>1 lần</em> —<br>doanh thu đổi thay</h2>
+      <p class="lead" style="margin:16px auto 0;text-align:center">Giá ưu đãi có hạn — chỉ dành cho những người hành động sớm.</p>
+    </div>
+    <div class="price-card reveal">
+      <div class="price-badge"><span class="price-dot"></span> Ưu đãi đang mở</div>
+      <h3>Dược Sĩ Bác Sĩ Ứng Dụng AI Bứt Phá Doanh Thu</h3>
+      <div class="price-row">
+        <div class="old-price">9.900.000đ</div>
+        <div class="new-price">1.990.000đ</div>
+        <div class="price-save">Tiết kiệm 80%</div>
+      </div>
+      <ul class="price-list">
+        <li>Toàn bộ 3 phần học — video + tài liệu thực chiến</li>
+        <li>500+ Prompt AI chuyên ngành Y-Dược</li>
+        <li>Templates trang bán hàng sẵn dùng</li>
+        <li>Mẫu nội dung marketing nhà thuốc / phòng khám</li>
+        <li>Hỗ trợ qua nhóm Zalo riêng — giải đáp 1-1</li>
+      </ul>
+      <a href="#huong-dan-thanh-toan" class="btn">Đăng ký & Thanh toán ngay →</a>
+      <p class="micro">🔒 Thanh toán an toàn · Hỗ trợ ngay sau đăng ký</p>
+      <div class="urgency">
+        <div class="urgency-dot"></div>
+        Giá ưu đãi có thể kết thúc bất cứ lúc nào
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- INSTRUCTOR -->
+<section class="instructor">
+  <div class="wrap">
+    <div class="inst-inner">
+      <div class="inst-avatar-placeholder reveal">👩‍⚕️</div>
+      <div class="reveal reveal-delay-1">
+        <div class="label">Người hướng dẫn</div>
+        <div class="inst-name">Dược Sĩ Ngoan<br><span style="color:var(--gold-2);font-size:.6em">(Phương Ngoan)</span></div>
+        <div class="inst-title">Dược sĩ · Chuyên gia ứng dụng AI trong ngành Y-Dược</div>
+        <ul class="cred-list">
+          <li>Dược sĩ có nhiều năm kinh nghiệm thực chiến trong ngành</li>
+          <li>Người đi đầu ứng dụng AI vào marketing nhà thuốc tại Việt Nam</li>
+          <li>Đã hỗ trợ 50+ Dược sĩ, Bác sĩ tối ưu doanh thu bằng AI</li>
+          <li>[Điền thêm thành tựu cụ thể — có số liệu càng tốt]</li>
+        </ul>
+        <div class="inst-contact">
+          <a href="https://zalo.me/0839378631" target="_blank" rel="noopener">💬 Zalo: 0839378631</a>
+          <a href="tel:0839378631">📞 Gọi ngay</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="label">Hỏi đáp</div>
+      <h2>Câu hỏi <em>thường gặp</em></h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Tôi không biết gì về AI và công nghệ có học được không?</summary>
+        <p>Hoàn toàn được. Khoá học được thiết kế dành riêng cho Dược sĩ, Bác sĩ đang bận rộn — không yêu cầu bất kỳ kiến thức kỹ thuật nào. Chỉ cần biết dùng điện thoại hoặc máy tính là đủ. Mọi công cụ đều có hướng dẫn thao tác từng bước, cầm tay chỉ việc, làm theo là ra ngay kết quả.</p>
+      </details>
+      <details>
+        <summary>Khoá học có phù hợp với người đang bận công việc chuyên môn không?</summary>
+        <p>Rất phù hợp. Khoá học online hoàn toàn — bạn học bất cứ lúc nào rảnh, không cần đến lớp, không cần học theo lịch cố định. Mỗi bài học được chia nhỏ, dễ tiêu hoá, áp dụng được ngay sau khi học mà không cần phải "học hết" mới làm được.</p>
+      </details>
+      <details>
+        <summary>Sau khoá học tôi có tự làm được Fanpage và trang bán hàng không?</summary>
+        <p>Đó chính xác là điều khoá học này cam kết. Bạn sẽ tự tay xây Fanpage bán hàng, tạo trang bán hàng tự động và thiết lập hệ thống chăm sóc khách hàng — tất cả đều có AI hỗ trợ từng bước. Hầu hết học viên bắt đầu có kết quả ngay trong tuần học đầu tiên.</p>
+      </details>
+      <details>
+        <summary>Tôi có được hỗ trợ trong quá trình học không?</summary>
+        <p>Có. Sau khi đăng ký, bạn được thêm vào nhóm Zalo học viên riêng — nơi chị Phương Ngoan và đội ngũ hỗ trợ giải đáp thắc mắc trực tiếp. Bạn hỏi là có người trả lời, không lo bị bỏ lại một mình giữa chừng.</p>
+      </details>
+      <details>
+        <summary>Mức giá 1.990.000đ có phải giá cuối cùng không?</summary>
+        <p>Đây là mức giá ưu đãi đặc biệt — chỉ áp dụng trong thời gian có hạn. Giá gốc của khoá học là 9.900.000đ. Khi hết ưu đãi, giá sẽ trở về mức ban đầu. Nếu bạn đang cân nhắc, đăng ký sớm để tiết kiệm gần 8.000.000đ.</p>
+      </details>
+      <details>
+        <summary>Tôi có được hỗ trợ trong quá trình học không?</summary>
+        <p>Có. Sau khi đăng ký bạn sẽ được thêm vào nhóm Zalo học viên — nơi chị Phương Ngoan và đội ngũ hỗ trợ giải đáp thắc mắc. Bạn cũng được kết nối với cộng đồng Dược sĩ, Bác sĩ ứng dụng AI để chia sẻ kinh nghiệm.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT INSTRUCTIONS -->
+<section class="payment" id="huong-dan-thanh-toan">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <div class="label" style="justify-content:center">Hướng dẫn đăng ký</div>
+      <h2>Thanh toán <em>đơn giản</em><br>— kích hoạt ngay</h2>
+    </div>
+    <div class="pay-grid">
+      <!-- Chuyển khoản ngân hàng -->
+      <div class="pay-card reveal">
+        <h3>💳 Chuyển khoản ngân hàng</h3>
+        <div class="qr-wrap">
+          <img
+            src="https://img.vietqr.io/image/TPB-33329133968-compact2.png?amount=1990000&addInfo=Hoc+Khoa+Duoc+Si+AI&accountName=NGUYEN+THI+NGOAN"
+            alt="QR chuyển khoản TPBank — NGUYEN THI NGOAN"
+            loading="lazy"
+          />
+        </div>
+        <div class="bank-info">
+          <div class="brow">TPBank · VietQR</div>
+          <div class="bname">NGUYEN THI NGOAN</div>
+          <div class="bacct">3332 9133 968</div>
+          <div class="bowner">Số tiền: <strong style="color:var(--gold)">1.990.000đ</strong></div>
+        </div>
+        <div class="pay-step">
+          <b>Nội dung chuyển khoản:</b><br>
+          <span style="color:var(--gold);font-weight:700">[Họ tên] Hoc Khoa AI</span><br><br>
+          Sau khi chuyển khoản, <b>nhắn tin xác nhận</b> qua Zalo bên dưới để được kích hoạt.
+        </div>
+      </div>
+      <!-- Zalo -->
+      <div class="pay-card reveal reveal-delay-2">
+        <h3>💬 Liên hệ qua Zalo</h3>
+        <p style="color:var(--ink-soft);font-size:14px;margin-bottom:16px">Quét mã hoặc nhắn tin Zalo để đăng ký, hỏi thêm thông tin, hoặc xác nhận sau khi chuyển khoản.</p>
+        <div style="background:var(--dark-3);border:1px solid var(--line-dark);border-radius:12px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px">
+          <div style="font-size:14px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.10em;font-weight:700">Zalo · Phương Ngoan</div>
+          <div style="font-family:var(--font-head);font-size:28px;font-weight:700;color:var(--gold);letter-spacing:.04em">0839378631</div>
+          <a href="http://zalo.me/0839378631" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:#0068FF;color:#fff;font-weight:700;font-size:16px;padding:14px 28px;border-radius:100px;text-decoration:none;margin-top:4px">
+            <svg width="22" height="22" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="#fff"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="22" font-weight="bold" fill="#0068FF">Z</text></svg>
+            Mở Zalo ngay
+          </a>
+        </div>
+        <a href="https://zalo.me/0839378631" target="_blank" rel="noopener" class="btn" style="width:100%;margin-top:20px;justify-content:center">Nhắn tin Zalo ngay →</a>
+        <p class="micro" style="margin-top:12px">Phản hồi trong vòng 15 phút trong giờ hành chính</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <p class="micro">🔒 Thông tin chuyển khoản được bảo mật · Kích hoạt trong vòng 1 giờ sau khi xác nhận</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="label" style="justify-content:center">Đừng để doanh thu tiếp tục tụt</div>
+      <h2>Hành động hôm nay —<br><em>60 ngày</em> sau bạn sẽ cảm ơn bản thân</h2>
+      <p class="lead">Trong khi bạn còn đang cân nhắc, nhà thuốc đối diện đang ứng dụng AI để kéo khách của bạn về phía họ.</p>
+      <div class="cta-row">
+        <a href="#huong-dan-thanh-toan" class="btn" style="font-size:17px;padding:20px 44px">Tôi muốn bứt phá doanh thu →</a>
+      </div>
+      <p class="micro" style="margin-top:16px">Chỉ 1.990.000đ · Hoàn tiền 100% trong 30 ngày nếu không thấy giá trị</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <span>© 2026 <strong style="color:var(--ink)">Dược Sĩ Ngoan</strong></span>
+    <span>📞 0839378631 · <a href="https://zalo.me/0839378631" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">Zalo</a></span>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="sticky">
+  <div class="wrap">
+    <div class="s-t">Dược Sĩ Bác Sĩ Ứng Dụng AI<span>Ưu đãi: 1.990.000đ — giảm 80%</span></div>
+    <a href="#huong-dan-thanh-toan" class="btn">Đăng ký ngay →</a>
+  </div>
+</div>
+
+<script>
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: .10 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Sticky bar after hero
+const sticky = document.getElementById('sticky');
+window.addEventListener('scroll', () => {
+  sticky.classList.toggle('show', scrollY > window.innerHeight * 0.85);
+}, { passive: true });
+
+// FAQ stagger
+document.querySelectorAll('.faq details').forEach((d, i) => {
+  d.style.transitionDelay = `${i * 40}ms`;
+});
+</script>
+</body>
+</html>
